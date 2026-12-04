@@ -19,7 +19,10 @@ ls src/dec/*.c src/dsp/*.c src/enc/*.c src/utils/*.c src/mux/*.c sharpyuv/*.c > 
 
 {
     cat "$LIST"
-    xargs -n 16 xcrun clang -MM -I. < "$LIST" | tr ' \\' '\n\n' | grep '\.h$' | sed 's#^\./##'
+    # Once per slice of a universal build: the SIMD sources include different headers on each.
+    for arch in arm64 x86_64; do
+        xargs -n 16 xcrun clang -arch "$arch" -MM -I. < "$LIST" | tr ' \\' '\n\n' | grep '\.h$' | sed 's#^\./##'
+    done
     ls src/webp/*.h
 } | sort -u | while read -r file; do
     mkdir -p "$DEST/$(dirname "$file")"
