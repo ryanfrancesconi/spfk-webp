@@ -15,6 +15,12 @@ The C library is also available directly as the `libwebp` product.
 - Reports libwebp's maximum size per side to the converter (`maxPixelSize`)
 - The vendored libwebp is an unmodified upstream release
 
+## Concurrency
+
+Swift 6 language mode with strict concurrency checking. An encode is synchronous, owns its own
+libwebp configuration and picture, and uses libwebp's multithreaded mode. It does not check for
+cancellation, so a started encode runs to completion.
+
 ## License
 
 The root `LICENSE` (MIT) covers this packaging only, not libwebp. See
