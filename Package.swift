@@ -45,6 +45,7 @@ let package = Package(
                 .product(name: "SPFKBase", package: "spfk-base"),
                 .product(name: "SPFKImage", package: "spfk-image"),
                 .product(name: "SPFKTesting", package: "spfk-testing"),
+                .product(name: "SPFKBaseTesting", package: "spfk-base"),
             ]
         ),
     ]
